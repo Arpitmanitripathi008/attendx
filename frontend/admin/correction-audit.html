@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Correction Audit Log — AttendX Admin</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="app-sidebar" class="sidebar" aria-label="Administrator Navigation">
+      <a href="/admin/dashboard.html" class="brand-lockup">
+        <span class="brand-mark">AX</span>
+        <span class="brand-text">
+          <span>AttendX</span>
+          <span class="brand-sub">Admin Portal</span>
+        </span>
+      </a>
+      <nav class="sidebar-nav">
+        <a href="/admin/dashboard.html" class="sidebar-link"><i data-lucide="layout-dashboard" size="18"></i> Dashboard</a>
+        <a href="/admin/students.html" class="sidebar-link"><i data-lucide="graduation-cap" size="18"></i> Students</a>
+        <a href="/admin/professors.html" class="sidebar-link"><i data-lucide="user-check" size="18"></i> Professors</a>
+        <a href="/admin/subjects.html" class="sidebar-link"><i data-lucide="book-open" size="18"></i> Subjects</a>
+        <a href="/admin/assignments.html" class="sidebar-link"><i data-lucide="link" size="18"></i> Assignments</a>
+        <a href="/admin/enrollments.html" class="sidebar-link"><i data-lucide="users" size="18"></i> Enrollments</a>
+        <a href="/admin/correction-audit.html" class="sidebar-link active"><i data-lucide="shield-alert" size="18"></i> Correction Audit</a>
+        <a href="/admin/dispute-reviews.html" class="sidebar-link"><i data-lucide="gavel" size="18"></i> Dispute Reviews</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="small" style="font-weight:600;" id="nav-user-name">Administrator</div>
+        <button type="button" data-logout-btn class="btn btn-secondary btn-sm">
+          <i data-lucide="log-out" size="16"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu">
+            <i data-lucide="menu" size="20"></i>
+          </button>
+          <div>
+            <h1 style="margin:0; font-size:1.25rem;">Manual Correction Audit History</h1>
+            <p class="muted small" style="margin:0;">Read-only immutable audit log across all subjects</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div id="page-alert" class="alert hidden" role="alert"></div>
+
+        <section class="card">
+          <div class="filter-bar">
+            <select id="audit-subject-filter" aria-label="Filter by Subject">
+              <option value="">All Subjects</option>
+            </select>
+            <select id="audit-prof-filter" aria-label="Filter by Professor">
+              <option value="">All Professors</option>
+            </select>
+            <select id="audit-decision-filter" aria-label="Filter by Dispute Decision">
+              <option value="">All Review States</option>
+              <option value="UNREVIEWED">Unreviewed</option>
+              <option value="ACCEPTED">Accepted</option>
+              <option value="REJECTED">Rejected</option>
+              <option value="FURTHER_REVIEW_REQUIRED">Further Review Required</option>
+            </select>
+            <input type="text" id="audit-search" placeholder="Search student, roll, professor, reason...">
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Student</th>
+                  <th>Professor &amp; Subject</th>
+                  <th>Status Change</th>
+                  <th>Mandatory Reason</th>
+                  <th>Corrected At</th>
+                  <th>Dispute Review</th>
+                </tr>
+              </thead>
+              <tbody id="audit-table-body">
+                <tr><td colspan="7" class="empty-state">Loading correction audit log...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/vendor/lucide/lucide.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/utilities.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/admin.js"></script>
+  <script>
+    window.AttendXAdmin.initCorrectionAuditPage();
+  </script>
+</body>
+</html>

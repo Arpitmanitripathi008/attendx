@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard — AttendX</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/student.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body class="student-shell">
+  <header class="student-topbar">
+    <a href="/student/dashboard.html" class="brand-lockup">
+      <span class="brand-mark">AX</span>
+      <span class="brand-text">
+        <span>AttendX</span>
+        <span class="brand-sub">Student Portal</span>
+      </span>
+    </a>
+    <span id="nav-user-name" class="student-user-chip">Loading...</span>
+  </header>
+
+  <main class="student-main">
+    <div id="page-alert" class="alert hidden" role="alert"></div>
+
+    <section class="attendance-hero">
+      <div>
+        <p class="hero-sub" id="student-meta">Loading profile...</p>
+        <h1 id="student-name">Student Dashboard</h1>
+        <p id="overall-calc-note" style="margin:6px 0 0; font-size:0.88rem; color:#E7F1EA;"></p>
+      </div>
+      <div class="hero-pct-box">
+        <div class="hero-pct-value" id="overall-pct">--%</div>
+        <div class="hero-pct-label" id="overall-status">Overall Attendance</div>
+      </div>
+    </section>
+
+    <section class="grid-3">
+      <div class="stat-card">
+        <span class="stat-label">Total Classes Conducted</span>
+        <span class="stat-value" id="stat-conducted">0</span>
+        <span class="stat-note">Finalized sessions across enrolled subjects</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Total Classes Attended</span>
+        <span class="stat-value" id="stat-attended">0</span>
+        <span class="stat-note">Includes QR scans &amp; approved corrections</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Enrolled Subjects</span>
+        <span class="stat-value" id="stat-subjects">0</span>
+        <span class="stat-note">Current semester enrollments</span>
+      </div>
+    </section>
+
+    <section>
+      <div class="card-header">
+        <h2>Subject-Wise Attendance</h2>
+        <a href="/student/attendance.html" class="btn btn-secondary btn-sm">75% Calculator</a>
+      </div>
+      <div id="dashboard-subjects" class="grid-2"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Recent Attendance Activity</h2>
+        <a href="/student/history.html" class="btn btn-secondary btn-sm">Full History</a>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Time</th>
+              <th>Method</th>
+            </tr>
+          </thead>
+          <tbody id="recent-activity-body">
+            <tr><td colspan="5" class="empty-state">Loading recent activity...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <nav class="student-bottom-nav" aria-label="Student Navigation">
+    <a href="/student/dashboard.html" class="bottom-nav-item active">
+      <i data-lucide="home" size="20"></i>
+      <span>Home</span>
+    </a>
+    <a href="/student/attendance.html" class="bottom-nav-item">
+      <i data-lucide="bar-chart-2" size="20"></i>
+      <span>Attendance</span>
+    </a>
+    <a href="/student/scan.html" class="bottom-nav-scan">
+      <span class="scan-fab"><i data-lucide="qr-code" size="24"></i></span>
+      <span>SCAN</span>
+    </a>
+    <a href="/student/history.html" class="bottom-nav-item">
+      <i data-lucide="clock" size="20"></i>
+      <span>History</span>
+    </a>
+    <a href="/student/profile.html" class="bottom-nav-item">
+      <i data-lucide="user" size="20"></i>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <script src="/vendor/lucide/lucide.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/utilities.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/student.js"></script>
+  <script>
+    window.AttendXStudent.initDashboard();
+  </script>
+</body>
+</html>

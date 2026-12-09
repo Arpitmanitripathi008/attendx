@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professor Assignments — AttendX Admin</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="app-sidebar" class="sidebar" aria-label="Administrator Navigation">
+      <a href="/admin/dashboard.html" class="brand-lockup">
+        <span class="brand-mark">AX</span>
+        <span class="brand-text">
+          <span>AttendX</span>
+          <span class="brand-sub">Admin Portal</span>
+        </span>
+      </a>
+      <nav class="sidebar-nav">
+        <a href="/admin/dashboard.html" class="sidebar-link"><i data-lucide="layout-dashboard" size="18"></i> Dashboard</a>
+        <a href="/admin/students.html" class="sidebar-link"><i data-lucide="graduation-cap" size="18"></i> Students</a>
+        <a href="/admin/professors.html" class="sidebar-link"><i data-lucide="user-check" size="18"></i> Professors</a>
+        <a href="/admin/subjects.html" class="sidebar-link"><i data-lucide="book-open" size="18"></i> Subjects</a>
+        <a href="/admin/assignments.html" class="sidebar-link active"><i data-lucide="link" size="18"></i> Assignments</a>
+        <a href="/admin/enrollments.html" class="sidebar-link"><i data-lucide="users" size="18"></i> Enrollments</a>
+        <a href="/admin/correction-audit.html" class="sidebar-link"><i data-lucide="shield-alert" size="18"></i> Correction Audit</a>
+        <a href="/admin/dispute-reviews.html" class="sidebar-link"><i data-lucide="gavel" size="18"></i> Dispute Reviews</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="small" style="font-weight:600;" id="nav-user-name">Administrator</div>
+        <button type="button" data-logout-btn class="btn btn-secondary btn-sm">
+          <i data-lucide="log-out" size="16"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu">
+            <i data-lucide="menu" size="20"></i>
+          </button>
+          <h1 style="margin:0; font-size:1.25rem;">Teaching Assignments</h1>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div id="page-alert" class="alert hidden" role="alert"></div>
+
+        <section class="card">
+          <h2 style="margin-bottom:14px;">Assign Professor to Subject</h2>
+          <form id="create-assignment-form" class="filter-bar" style="margin-bottom:0;">
+            <select id="assign-prof" required aria-label="Select Professor"></select>
+            <select id="assign-subject" required aria-label="Select Subject"></select>
+            <input type="text" id="assign-section" value="A" placeholder="Section" style="max-width:120px;">
+            <button type="submit" class="btn btn-primary">Assign Professor</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>Active Teaching Assignments</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Subject</th>
+                  <th>Professor</th>
+                  <th>Section</th>
+                  <th>Assigned On</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="assignments-table-body">
+                <tr><td colspan="5" class="empty-state">Loading assignments...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/vendor/lucide/lucide.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/utilities.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/admin.js"></script>
+  <script>
+    window.AttendXAdmin.initAssignmentsPage();
+  </script>
+</body>
+</html>

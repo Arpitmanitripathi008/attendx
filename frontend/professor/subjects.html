@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assigned Subjects — AttendX</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/professor.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="app-sidebar" class="sidebar" aria-label="Professor Navigation">
+      <a href="/professor/dashboard.html" class="brand-lockup">
+        <span class="brand-mark">AX</span>
+        <span class="brand-text">
+          <span>AttendX</span>
+          <span class="brand-sub">Professor Portal</span>
+        </span>
+      </a>
+      <nav class="sidebar-nav">
+        <a href="/professor/dashboard.html" class="sidebar-link"><i data-lucide="layout-dashboard" size="18"></i> Dashboard</a>
+        <a href="/professor/subjects.html" class="sidebar-link active"><i data-lucide="book-open" size="18"></i> Subjects</a>
+        <a href="/professor/sessions.html" class="sidebar-link"><i data-lucide="qr-code" size="18"></i> Sessions</a>
+        <a href="/professor/roster.html" class="sidebar-link"><i data-lucide="users" size="18"></i> Roster &amp; Correction</a>
+        <a href="/professor/reports.html" class="sidebar-link"><i data-lucide="file-bar-chart" size="18"></i> Reports</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="small" style="font-weight:600;" id="nav-user-name">Professor</div>
+        <button type="button" data-logout-btn class="btn btn-secondary btn-sm">
+          <i data-lucide="log-out" size="16"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu">
+            <i data-lucide="menu" size="20"></i>
+          </button>
+          <h1 style="margin:0; font-size:1.25rem;">Assigned Subjects</h1>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div id="page-alert" class="alert hidden" role="alert"></div>
+
+        <section id="subjects-list" class="grid-2"></section>
+
+        <section id="subject-detail-card" class="card hidden">
+          <div class="card-header">
+            <div>
+              <h2 id="detail-subject-heading">Subject Details</h2>
+              <p id="detail-subject-meta" class="muted small"></p>
+            </div>
+          </div>
+
+          <h3>Enrolled Students</h3>
+          <div class="table-wrap" style="margin-bottom:20px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Roll Number</th>
+                  <th>Student Name</th>
+                  <th>Attended</th>
+                  <th>Percentage</th>
+                </tr>
+              </thead>
+              <tbody id="detail-enrolled-body"></tbody>
+            </table>
+          </div>
+
+          <h3>Previous Sessions</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Session</th>
+                  <th>Started</th>
+                  <th>Status</th>
+                  <th>Present</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="detail-sessions-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/vendor/lucide/lucide.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/utilities.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/professor.js"></script>
+  <script>
+    window.AttendXProfessor.initSubjectsPage();
+  </script>
+</body>
+</html>

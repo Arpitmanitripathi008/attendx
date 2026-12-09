@@ -1,0 +1,30 @@
+{
+  "name": "attendx",
+  "version": "1.0.0",
+  "description": "AttendX - Dynamic QR Code-Based Smart Attendance System",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js",
+    "seed": "node backend/database/seed.js",
+    "test": "node tests/api.test.js"
+  },
+  "keywords": [
+    "attendance",
+    "qr-code",
+    "express",
+    "sqlite"
+  ],
+  "author": "Arpit Mani Tripathi, Ansh Tiwari, Anubhav Mishra",
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "better-sqlite3": "^13.2.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "html5-qrcode": "^2.3.8",
+    "lucide": "^0.469.0",
+    "qrcode": "^1.5.4"
+  }
+}

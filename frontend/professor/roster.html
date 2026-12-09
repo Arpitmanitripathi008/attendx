@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session Roster &amp; Manual Correction — AttendX</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/professor.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="app-sidebar" class="sidebar" aria-label="Professor Navigation">
+      <a href="/professor/dashboard.html" class="brand-lockup">
+        <span class="brand-mark">AX</span>
+        <span class="brand-text">
+          <span>AttendX</span>
+          <span class="brand-sub">Professor Portal</span>
+        </span>
+      </a>
+      <nav class="sidebar-nav">
+        <a href="/professor/dashboard.html" class="sidebar-link"><i data-lucide="layout-dashboard" size="18"></i> Dashboard</a>
+        <a href="/professor/subjects.html" class="sidebar-link"><i data-lucide="book-open" size="18"></i> Subjects</a>
+        <a href="/professor/sessions.html" class="sidebar-link"><i data-lucide="qr-code" size="18"></i> Sessions</a>
+        <a href="/professor/roster.html" class="sidebar-link active"><i data-lucide="users" size="18"></i> Roster &amp; Correction</a>
+        <a href="/professor/reports.html" class="sidebar-link"><i data-lucide="file-bar-chart" size="18"></i> Reports</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="small" style="font-weight:600;" id="nav-user-name">Professor</div>
+        <button type="button" data-logout-btn class="btn btn-secondary btn-sm">
+          <i data-lucide="log-out" size="16"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu">
+            <i data-lucide="menu" size="20"></i>
+          </button>
+          <h1 style="margin:0; font-size:1.25rem;">Session Roster &amp; Manual Correction</h1>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div id="page-alert" class="alert hidden" role="alert"></div>
+
+        <section class="card">
+          <div class="filter-bar">
+            <select id="session-select" aria-label="Select Attendance Session"></select>
+            <input type="text" id="roster-search" placeholder="Search by student name or roll number...">
+          </div>
+          <p id="roster-session-meta" class="muted small" style="margin-bottom:14px;">Loading session info...</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Roll No</th>
+                  <th>Student Name</th>
+                  <th>Status</th>
+                  <th>Time</th>
+                  <th>Method &amp; Audit Note</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="roster-table-body">
+                <tr><td colspan="6" class="empty-state">Loading roster...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Manual Attendance Correction Modal -->
+  <div id="correction-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Manual Attendance Correction</h2>
+      </div>
+      <p id="correction-modal-meta" class="small muted" style="margin-bottom:12px;"></p>
+      <div id="correction-modal-alert" class="alert hidden" role="alert"></div>
+
+      <form id="correction-form">
+        <div class="form-group">
+          <label for="correction-reason">Mandatory Reason (Logged Permanently)</label>
+          <textarea
+            id="correction-reason"
+            required
+            placeholder="e.g. Student was physically present; campus Wi-Fi dropped during QR scan window."
+          ></textarea>
+        </div>
+        <p class="small muted" style="margin-bottom:0;">
+          This changes the student's status from <strong>Absent</strong> to <strong>Present</strong> and records an immutable audit entry with your faculty ID and timestamp.
+        </p>
+        <div class="modal-actions">
+          <button type="button" id="correction-cancel-btn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="correction-submit-btn" class="btn btn-accent">Confirm Correction</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/vendor/lucide/lucide.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/utilities.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/professor.js"></script>
+  <script>
+    window.AttendXProfessor.initRosterPage();
+  </script>
+</body>
+</html>

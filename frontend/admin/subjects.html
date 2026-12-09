@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Subjects — AttendX Admin</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="app-sidebar" class="sidebar" aria-label="Administrator Navigation">
+      <a href="/admin/dashboard.html" class="brand-lockup">
+        <span class="brand-mark">AX</span>
+        <span class="brand-text">
+          <span>AttendX</span>
+          <span class="brand-sub">Admin Portal</span>
+        </span>
+      </a>
+      <nav class="sidebar-nav">
+        <a href="/admin/dashboard.html" class="sidebar-link"><i data-lucide="layout-dashboard" size="18"></i> Dashboard</a>
+        <a href="/admin/students.html" class="sidebar-link"><i data-lucide="graduation-cap" size="18"></i> Students</a>
+        <a href="/admin/professors.html" class="sidebar-link"><i data-lucide="user-check" size="18"></i> Professors</a>
+        <a href="/admin/subjects.html" class="sidebar-link active"><i data-lucide="book-open" size="18"></i> Subjects</a>
+        <a href="/admin/assignments.html" class="sidebar-link"><i data-lucide="link" size="18"></i> Assignments</a>
+        <a href="/admin/enrollments.html" class="sidebar-link"><i data-lucide="users" size="18"></i> Enrollments</a>
+        <a href="/admin/correction-audit.html" class="sidebar-link"><i data-lucide="shield-alert" size="18"></i> Correction Audit</a>
+        <a href="/admin/dispute-reviews.html" class="sidebar-link"><i data-lucide="gavel" size="18"></i> Dispute Reviews</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="small" style="font-weight:600;" id="nav-user-name">Administrator</div>
+        <button type="button" data-logout-btn class="btn btn-secondary btn-sm">
+          <i data-lucide="log-out" size="16"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu">
+            <i data-lucide="menu" size="20"></i>
+          </button>
+          <h1 style="margin:0; font-size:1.25rem;">Subject Management</h1>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div id="page-alert" class="alert hidden" role="alert"></div>
+
+        <section class="card">
+          <h2 style="margin-bottom:14px;">Add New Subject</h2>
+          <form id="create-subject-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="sub-code">Subject Code</label>
+                <input type="text" id="sub-code" required placeholder="e.g. CS406">
+              </div>
+              <div class="form-group">
+                <label for="sub-name">Subject Name</label>
+                <input type="text" id="sub-name" required placeholder="e.g. Theory of Computation">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="sub-dept">Department</label>
+                <input type="text" id="sub-dept" value="CSE" required>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="sub-sem">Semester</label>
+                  <input type="number" id="sub-sem" min="1" max="8" value="4" required>
+                </div>
+                <div class="form-group">
+                  <label for="sub-sec">Section</label>
+                  <input type="text" id="sub-sec" value="A" required>
+                </div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Subject</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>All Subjects</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Code</th>
+                  <th>Subject Name</th>
+                  <th>Academic Info</th>
+                  <th>Assigned Professors</th>
+                  <th>Enrolled</th>
+                  <th>Sessions</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="subjects-table-body">
+                <tr><td colspan="7" class="empty-state">Loading subjects...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Edit Subject Modal -->
+  <div id="edit-subject-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Edit Subject</h2>
+      </div>
+      <div id="edit-subject-alert" class="alert hidden" role="alert"></div>
+      <form id="edit-subject-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-sub-code">Subject Code</label>
+            <input type="text" id="edit-sub-code" required>
+          </div>
+          <div class="form-group">
+            <label for="edit-sub-dept">Department</label>
+            <input type="text" id="edit-sub-dept" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="edit-sub-name">Subject Name</label>
+          <input type="text" id="edit-sub-name" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-sub-sem">Semester</label>
+            <input type="number" id="edit-sub-sem" min="1" max="8" required>
+          </div>
+          <div class="form-group">
+            <label for="edit-sub-sec">Section</label>
+            <input type="text" id="edit-sub-sec" required>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="edit-sub-cancel" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/vendor/lucide/lucide.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/utilities.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/admin.js"></script>
+  <script>
+    window.AttendXAdmin.initSubjectsPage();
+  </script>
+</body>
+</html>

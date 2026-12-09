@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subject Details — AttendX</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/student.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body class="student-shell">
+  <header class="student-topbar">
+    <a href="/student/dashboard.html" class="brand-lockup">
+      <span class="brand-mark">AX</span>
+      <span class="brand-text">
+        <span>AttendX</span>
+        <span class="brand-sub">Subject Details</span>
+      </span>
+    </a>
+    <span id="nav-user-name" class="student-user-chip">Loading...</span>
+  </header>
+
+  <main class="student-main">
+    <div id="page-alert" class="alert hidden" role="alert"></div>
+
+    <div>
+      <a href="/student/attendance.html" class="btn btn-secondary btn-sm">Back to Subjects</a>
+    </div>
+
+    <section class="card">
+      <h1 id="subject-title">Subject Details</h1>
+      <p id="subject-subtitle" class="muted" style="margin-bottom:14px;"></p>
+
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="stat-card">
+          <span class="stat-label">Attendance Percentage</span>
+          <span class="stat-value" id="detail-pct">--</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Attended / Conducted</span>
+          <span class="stat-value" id="detail-counts">0 / 0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Eligibility Status</span>
+          <span class="stat-value" id="detail-status" style="font-size:1.1rem;">--</span>
+        </div>
+      </div>
+
+      <div id="detail-progress" style="margin-bottom:12px;"></div>
+      <div id="detail-calc-explanation" class="calc-box"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Session-Wise Attendance Log</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Session</th>
+              <th>Conducted On</th>
+              <th>Status</th>
+              <th>Marked Time</th>
+              <th>Method &amp; Notes</th>
+            </tr>
+          </thead>
+          <tbody id="subject-sessions-body">
+            <tr><td colspan="5" class="empty-state">Loading sessions...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <nav class="student-bottom-nav" aria-label="Student Navigation">
+    <a href="/student/dashboard.html" class="bottom-nav-item">
+      <i data-lucide="home" size="20"></i>
+      <span>Home</span>
+    </a>
+    <a href="/student/attendance.html" class="bottom-nav-item active">
+      <i data-lucide="bar-chart-2" size="20"></i>
+      <span>Attendance</span>
+    </a>
+    <a href="/student/scan.html" class="bottom-nav-scan">
+      <span class="scan-fab"><i data-lucide="qr-code" size="24"></i></span>
+      <span>SCAN</span>
+    </a>
+    <a href="/student/history.html" class="bottom-nav-item">
+      <i data-lucide="clock" size="20"></i>
+      <span>History</span>
+    </a>
+    <a href="/student/profile.html" class="bottom-nav-item">
+      <i data-lucide="user" size="20"></i>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <script src="/vendor/lucide/lucide.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/utilities.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/student.js"></script>
+  <script>
+    window.AttendXStudent.initSubjectDetails();
+  </script>
+</body>
+</html>

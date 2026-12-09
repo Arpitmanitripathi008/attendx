@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professor Reports — AttendX</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/professor.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="app-sidebar" class="sidebar" aria-label="Professor Navigation">
+      <a href="/professor/dashboard.html" class="brand-lockup">
+        <span class="brand-mark">AX</span>
+        <span class="brand-text">
+          <span>AttendX</span>
+          <span class="brand-sub">Professor Portal</span>
+        </span>
+      </a>
+      <nav class="sidebar-nav">
+        <a href="/professor/dashboard.html" class="sidebar-link"><i data-lucide="layout-dashboard" size="18"></i> Dashboard</a>
+        <a href="/professor/subjects.html" class="sidebar-link"><i data-lucide="book-open" size="18"></i> Subjects</a>
+        <a href="/professor/sessions.html" class="sidebar-link"><i data-lucide="qr-code" size="18"></i> Sessions</a>
+        <a href="/professor/roster.html" class="sidebar-link"><i data-lucide="users" size="18"></i> Roster &amp; Correction</a>
+        <a href="/professor/reports.html" class="sidebar-link active"><i data-lucide="file-bar-chart" size="18"></i> Reports</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="small" style="font-weight:600;" id="nav-user-name">Professor</div>
+        <button type="button" data-logout-btn class="btn btn-secondary btn-sm">
+          <i data-lucide="log-out" size="16"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu">
+            <i data-lucide="menu" size="20"></i>
+          </button>
+          <h1 style="margin:0; font-size:1.25rem;">Attendance Reports &amp; Corrections</h1>
+        </div>
+        <select id="report-subject-filter" style="max-width:280px;" aria-label="Filter reports by subject">
+          <option value="">All Assigned Subjects</option>
+        </select>
+      </header>
+
+      <main class="page-content">
+        <div id="page-alert" class="alert hidden" role="alert"></div>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>Session-Wise Attendance Summary</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Session</th>
+                  <th>Subject</th>
+                  <th>Conducted On</th>
+                  <th>Present</th>
+                  <th>Absent</th>
+                  <th>Roster</th>
+                </tr>
+              </thead>
+              <tbody id="report-sessions-body">
+                <tr><td colspan="6" class="empty-state">Loading sessions...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>Student Attendance Summaries (Effective Status)</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Roll No</th>
+                  <th>Student</th>
+                  <th>Subject</th>
+                  <th>Attended / Conducted</th>
+                  <th>Percentage</th>
+                </tr>
+              </thead>
+              <tbody id="report-students-body">
+                <tr><td colspan="5" class="empty-state">Loading summaries...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>Manual Correction History (Read-Only Audit)</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Session</th>
+                  <th>Student</th>
+                  <th>Change</th>
+                  <th>Reason</th>
+                  <th>Professor</th>
+                  <th>Timestamp</th>
+                </tr>
+              </thead>
+              <tbody id="report-corrections-body">
+                <tr><td colspan="6" class="empty-state">Loading correction history...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/vendor/lucide/lucide.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/utilities.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/professor.js"></script>
+  <script>
+    window.AttendXProfessor.initReportsPage();
+  </script>
+</body>
+</html>

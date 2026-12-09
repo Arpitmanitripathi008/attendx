@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile — AttendX</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/student.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body class="student-shell">
+  <header class="student-topbar">
+    <a href="/student/dashboard.html" class="brand-lockup">
+      <span class="brand-mark">AX</span>
+      <span class="brand-text">
+        <span>AttendX</span>
+        <span class="brand-sub">Student Profile</span>
+      </span>
+    </a>
+    <span id="nav-user-name" class="student-user-chip">Loading...</span>
+  </header>
+
+  <main class="student-main">
+    <section class="card" style="max-width:620px; width:100%; margin:0 auto;">
+      <div class="card-header">
+        <div>
+          <h1 id="profile-name">Student Name</h1>
+          <p class="muted small" id="profile-email">email@attendx.edu</p>
+        </div>
+        <span class="badge badge-success" id="profile-status">ACTIVE</span>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:18px;">
+        <div class="stat-card">
+          <span class="stat-label">Roll Number</span>
+          <strong id="profile-roll">--</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Department</span>
+          <strong id="profile-dept">--</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Semester</span>
+          <strong id="profile-sem">--</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Section</span>
+          <strong id="profile-sec">--</strong>
+        </div>
+      </div>
+
+      <p class="small muted" style="margin-bottom:16px;">
+        Account Created: <span id="profile-created">--</span>
+      </p>
+
+      <button type="button" data-logout-btn class="btn btn-danger" style="width:100%;">
+        <i data-lucide="log-out" size="18"></i> Logout
+      </button>
+    </section>
+  </main>
+
+  <nav class="student-bottom-nav" aria-label="Student Navigation">
+    <a href="/student/dashboard.html" class="bottom-nav-item">
+      <i data-lucide="home" size="20"></i>
+      <span>Home</span>
+    </a>
+    <a href="/student/attendance.html" class="bottom-nav-item">
+      <i data-lucide="bar-chart-2" size="20"></i>
+      <span>Attendance</span>
+    </a>
+    <a href="/student/scan.html" class="bottom-nav-scan">
+      <span class="scan-fab"><i data-lucide="qr-code" size="24"></i></span>
+      <span>SCAN</span>
+    </a>
+    <a href="/student/history.html" class="bottom-nav-item">
+      <i data-lucide="clock" size="20"></i>
+      <span>History</span>
+    </a>
+    <a href="/student/profile.html" class="bottom-nav-item active">
+      <i data-lucide="user" size="20"></i>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <script src="/vendor/lucide/lucide.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/utilities.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/student.js"></script>
+  <script>
+    window.AttendXStudent.initProfilePage();
+  </script>
+</body>
+</html>

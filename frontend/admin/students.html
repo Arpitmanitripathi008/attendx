@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Students — AttendX Admin</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="app-sidebar" class="sidebar" aria-label="Administrator Navigation">
+      <a href="/admin/dashboard.html" class="brand-lockup">
+        <span class="brand-mark">AX</span>
+        <span class="brand-text">
+          <span>AttendX</span>
+          <span class="brand-sub">Admin Portal</span>
+        </span>
+      </a>
+      <nav class="sidebar-nav">
+        <a href="/admin/dashboard.html" class="sidebar-link"><i data-lucide="layout-dashboard" size="18"></i> Dashboard</a>
+        <a href="/admin/students.html" class="sidebar-link active"><i data-lucide="graduation-cap" size="18"></i> Students</a>
+        <a href="/admin/professors.html" class="sidebar-link"><i data-lucide="user-check" size="18"></i> Professors</a>
+        <a href="/admin/subjects.html" class="sidebar-link"><i data-lucide="book-open" size="18"></i> Subjects</a>
+        <a href="/admin/assignments.html" class="sidebar-link"><i data-lucide="link" size="18"></i> Assignments</a>
+        <a href="/admin/enrollments.html" class="sidebar-link"><i data-lucide="users" size="18"></i> Enrollments</a>
+        <a href="/admin/correction-audit.html" class="sidebar-link"><i data-lucide="shield-alert" size="18"></i> Correction Audit</a>
+        <a href="/admin/dispute-reviews.html" class="sidebar-link"><i data-lucide="gavel" size="18"></i> Dispute Reviews</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="small" style="font-weight:600;" id="nav-user-name">Administrator</div>
+        <button type="button" data-logout-btn class="btn btn-secondary btn-sm">
+          <i data-lucide="log-out" size="16"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu">
+            <i data-lucide="menu" size="20"></i>
+          </button>
+          <h1 style="margin:0; font-size:1.25rem;">Student Management</h1>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div id="page-alert" class="alert hidden" role="alert"></div>
+
+        <section class="card">
+          <h2 style="margin-bottom:14px;">Create Student Account</h2>
+          <form id="create-student-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="st-name">Full Name</label>
+                <input type="text" id="st-name" required placeholder="e.g. Kavya Sharma">
+              </div>
+              <div class="form-group">
+                <label for="st-email">Email</label>
+                <input type="email" id="st-email" required placeholder="kavya.student@attendx.edu">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="st-roll">Roll Number</label>
+                <input type="text" id="st-roll" required placeholder="e.g. 2501660100060">
+              </div>
+              <div class="form-group">
+                <label for="st-password">Initial Password</label>
+                <input type="password" id="st-password" required minlength="6" placeholder="Min 6 characters">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="st-dept">Department</label>
+                <input type="text" id="st-dept" value="CSE" required>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="st-sem">Semester</label>
+                  <input type="number" id="st-sem" min="1" max="8" value="4" required>
+                </div>
+                <div class="form-group">
+                  <label for="st-sec">Section</label>
+                  <input type="text" id="st-sec" value="A" required>
+                </div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Create Student</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>Registered Students</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Roll No</th>
+                  <th>Name &amp; Email</th>
+                  <th>Dept</th>
+                  <th>Sem / Sec</th>
+                  <th>Enrolled</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="students-table-body">
+                <tr><td colspan="7" class="empty-state">Loading students...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Edit Student Modal -->
+  <div id="edit-student-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Edit Student Details</h2>
+      </div>
+      <div id="edit-student-alert" class="alert hidden" role="alert"></div>
+      <form id="edit-student-form">
+        <div class="form-group">
+          <label for="edit-st-name">Full Name</label>
+          <input type="text" id="edit-st-name" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-st-roll">Roll Number</label>
+            <input type="text" id="edit-st-roll" required>
+          </div>
+          <div class="form-group">
+            <label for="edit-st-dept">Department</label>
+            <input type="text" id="edit-st-dept" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-st-sem">Semester</label>
+            <input type="number" id="edit-st-sem" min="1" max="8" required>
+          </div>
+          <div class="form-group">
+            <label for="edit-st-sec">Section</label>
+            <input type="text" id="edit-st-sec" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="edit-st-status">Account Status</label>
+          <select id="edit-st-status">
+            <option value="ACTIVE">ACTIVE</option>
+            <option value="INACTIVE">INACTIVE</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="edit-st-cancel" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/vendor/lucide/lucide.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/utilities.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/admin.js"></script>
+  <script>
+    window.AttendXAdmin.initStudentsPage();
+  </script>
+</body>
+</html>

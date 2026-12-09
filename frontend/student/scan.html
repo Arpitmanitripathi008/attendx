@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scan QR Attendance — AttendX</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/student.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body class="student-shell">
+  <header class="student-topbar">
+    <a href="/student/dashboard.html" class="brand-lockup">
+      <span class="brand-mark">AX</span>
+      <span class="brand-text">
+        <span>AttendX</span>
+        <span class="brand-sub">Scan Attendance</span>
+      </span>
+    </a>
+    <span id="nav-user-name" class="student-user-chip">Loading...</span>
+  </header>
+
+  <main class="student-main">
+    <section class="card scanner-card">
+      <div class="card-header">
+        <div>
+          <h1>Scan Classroom QR</h1>
+          <p class="muted small">Point your camera at the dynamic QR code on your professor's screen.</p>
+        </div>
+      </div>
+
+      <div id="scan-result-alert" class="alert hidden" role="status"></div>
+
+      <div class="scanner-viewport">
+        <div id="qr-reader"></div>
+        <div id="scanner-placeholder" style="padding:24px; text-align:center;">
+          <i data-lucide="camera" size="36" style="margin-bottom:8px;"></i>
+          <p style="margin:0; font-size:0.9rem;">Camera preview is idle. Tap <strong>Start Camera</strong> below to scan.</p>
+        </div>
+        <div class="scanner-frame-overlay">
+          <div class="scanner-reticle"></div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+        <button type="button" id="start-scan-btn" class="btn btn-primary" style="flex:1;">
+          <i data-lucide="camera" size="18"></i> Start Camera
+        </button>
+        <button type="button" id="stop-scan-btn" class="btn btn-secondary hidden" style="flex:1;">
+          <i data-lucide="square" size="18"></i> Stop Camera
+        </button>
+      </div>
+
+      <hr style="border:none; border-top:1px solid var(--border-color); margin:18px 0;">
+
+      <form id="manual-token-form">
+        <div class="form-group">
+          <label for="manual-token-input">Fallback: Paste Attendance Token or Scan URL</label>
+          <input type="text" id="manual-token-input" placeholder="Paste token if testing without a webcam">
+        </div>
+        <button type="submit" id="manual-token-submit" class="btn btn-secondary" style="width:100%;">
+          Submit Token to Server
+        </button>
+      </form>
+    </section>
+
+    <section class="card scanner-card">
+      <h3>How Validation Works</h3>
+      <ul class="small muted" style="padding-left:18px; margin-bottom:0;">
+        <li>Tokens expire automatically and refresh roughly every 20 seconds.</li>
+        <li>Your student identity comes strictly from your logged-in session.</li>
+        <li>Attendance is confirmed only after the backend saves your record.</li>
+        <li>If your camera or network fails during class, inform your professor for a reasoned manual correction.</li>
+      </ul>
+    </section>
+  </main>
+
+  <nav class="student-bottom-nav" aria-label="Student Navigation">
+    <a href="/student/dashboard.html" class="bottom-nav-item">
+      <i data-lucide="home" size="20"></i>
+      <span>Home</span>
+    </a>
+    <a href="/student/attendance.html" class="bottom-nav-item">
+      <i data-lucide="bar-chart-2" size="20"></i>
+      <span>Attendance</span>
+    </a>
+    <a href="/student/scan.html" class="bottom-nav-scan active">
+      <span class="scan-fab"><i data-lucide="qr-code" size="24"></i></span>
+      <span>SCAN</span>
+    </a>
+    <a href="/student/history.html" class="bottom-nav-item">
+      <i data-lucide="clock" size="20"></i>
+      <span>History</span>
+    </a>
+    <a href="/student/profile.html" class="bottom-nav-item">
+      <i data-lucide="user" size="20"></i>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <script src="/vendor/lucide/lucide.min.js"></script>
+  <script src="/vendor/html5-qrcode/html5-qrcode.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/utilities.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/qr-scanner.js"></script>
+  <script>
+    window.AttendXScanner.initScanPage();
+  </script>
+</body>
+</html>

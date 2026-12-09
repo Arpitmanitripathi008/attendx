@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professor Dashboard — AttendX</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/professor.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="app-sidebar" class="sidebar" aria-label="Professor Navigation">
+      <a href="/professor/dashboard.html" class="brand-lockup">
+        <span class="brand-mark">AX</span>
+        <span class="brand-text">
+          <span>AttendX</span>
+          <span class="brand-sub">Professor Portal</span>
+        </span>
+      </a>
+      <nav class="sidebar-nav">
+        <a href="/professor/dashboard.html" class="sidebar-link active"><i data-lucide="layout-dashboard" size="18"></i> Dashboard</a>
+        <a href="/professor/subjects.html" class="sidebar-link"><i data-lucide="book-open" size="18"></i> Subjects</a>
+        <a href="/professor/sessions.html" class="sidebar-link"><i data-lucide="qr-code" size="18"></i> Sessions</a>
+        <a href="/professor/roster.html" class="sidebar-link"><i data-lucide="users" size="18"></i> Roster &amp; Correction</a>
+        <a href="/professor/reports.html" class="sidebar-link"><i data-lucide="file-bar-chart" size="18"></i> Reports</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="small" style="font-weight:600;" id="nav-user-name">Professor</div>
+        <button type="button" data-logout-btn class="btn btn-secondary btn-sm">
+          <i data-lucide="log-out" size="16"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu">
+            <i data-lucide="menu" size="20"></i>
+          </button>
+          <div>
+            <h1 id="prof-greeting" style="margin:0; font-size:1.25rem;">Professor Dashboard</h1>
+            <p id="prof-meta" class="muted small" style="margin:0;">Loading faculty profile...</p>
+          </div>
+        </div>
+        <a href="/professor/sessions.html" class="btn btn-primary btn-sm">New Session</a>
+      </header>
+
+      <main class="page-content">
+        <div id="page-alert" class="alert hidden" role="alert"></div>
+
+        <section id="active-session-banner" class="active-session-banner hidden">
+          <div>
+            <strong>Live Session In Progress</strong>
+            <p id="active-session-text" class="small" style="margin:2px 0 0;"></p>
+          </div>
+          <a id="active-session-link" href="#" class="btn btn-primary btn-sm">Open Live QR Display</a>
+        </section>
+
+        <section class="grid-3">
+          <div class="stat-card">
+            <span class="stat-label">Assigned Subjects</span>
+            <span class="stat-value" id="stat-subjects">0</span>
+            <span class="stat-note">Active teaching assignments</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Total Sessions Conducted</span>
+            <span class="stat-value" id="stat-sessions">0</span>
+            <span class="stat-note">Across your assigned subjects</span>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:8px;">Quick Start Attendance</h3>
+            <form id="quick-start-form" style="display:flex; flex-direction:column; gap:8px;">
+              <select id="quick-subject-select" required>
+                <option value="">Select assigned subject...</option>
+              </select>
+              <input type="text" id="quick-session-notes" placeholder="Optional topic note (e.g. Lecture 6)">
+              <button type="submit" class="btn btn-primary btn-sm">Start Live QR Session</button>
+            </form>
+          </div>
+        </section>
+
+        <section>
+          <div class="card-header">
+            <h2>Your Assigned Subjects</h2>
+            <a href="/professor/subjects.html" class="btn btn-secondary btn-sm">Manage Subjects</a>
+          </div>
+          <div id="prof-subjects-grid" class="grid-2"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>Recent Attendance Sessions</h2>
+            <a href="/professor/sessions.html" class="btn btn-secondary btn-sm">All Sessions</a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Session</th>
+                  <th>Subject</th>
+                  <th>Started</th>
+                  <th>Status</th>
+                  <th>Present</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="recent-sessions-body">
+                <tr><td colspan="6" class="empty-state">Loading sessions...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/vendor/lucide/lucide.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/utilities.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/professor.js"></script>
+  <script>
+    window.AttendXProfessor.initDashboard();
+  </script>
+</body>
+</html>

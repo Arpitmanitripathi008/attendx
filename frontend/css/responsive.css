@@ -1,0 +1,126 @@
+/* Responsive breakpoints including 360px, 375px, 390px, 412px, 430px */
+
+@media (max-width: 960px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .live-qr-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-container {
+    grid-template-columns: 1fr;
+  }
+
+  /* Mobile off-canvas sidebar for Professor & Admin */
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 60;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+    box-shadow: var(--shadow-md);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-backdrop.open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(37, 43, 40, 0.45);
+    z-index: 55;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid-4,
+  .grid-3,
+  .grid-2,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-content {
+    padding: 16px 12px;
+  }
+
+  .topbar {
+    padding: 12px 14px;
+  }
+
+  .card {
+    padding: 15px;
+  }
+
+  .auth-info-panel,
+  .auth-card {
+    padding: 20px 16px;
+  }
+
+  .attendance-hero {
+    padding: 16px;
+  }
+
+  .hero-pct-box {
+    width: 100%;
+  }
+
+  th,
+  td {
+    padding: 9px 8px;
+    font-size: 0.84rem;
+  }
+
+  .qr-frame img {
+    width: 240px;
+  }
+}
+
+@media (max-width: 430px) {
+  h1 {
+    font-size: 1.32rem;
+  }
+
+  .student-topbar {
+    padding: 10px 12px;
+  }
+
+  .student-user-chip {
+    max-width: 150px;
+    font-size: 0.76rem;
+    padding: 5px 10px;
+  }
+
+  .btn {
+    padding: 9px 12px;
+    font-size: 0.86rem;
+  }
+
+  .bottom-nav-item,
+  .bottom-nav-scan {
+    font-size: 0.68rem;
+  }
+
+  .scan-fab {
+    width: 52px;
+    height: 52px;
+  }
+}

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live QR Attendance Session — AttendX</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/professor.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+    <aside id="app-sidebar" class="sidebar" aria-label="Professor Navigation">
+      <a href="/professor/dashboard.html" class="brand-lockup">
+        <span class="brand-mark">AX</span>
+        <span class="brand-text">
+          <span>AttendX</span>
+          <span class="brand-sub">Professor Portal</span>
+        </span>
+      </a>
+      <nav class="sidebar-nav">
+        <a href="/professor/dashboard.html" class="sidebar-link"><i data-lucide="layout-dashboard" size="18"></i> Dashboard</a>
+        <a href="/professor/subjects.html" class="sidebar-link"><i data-lucide="book-open" size="18"></i> Subjects</a>
+        <a href="/professor/sessions.html" class="sidebar-link active"><i data-lucide="qr-code" size="18"></i> Sessions</a>
+        <a href="/professor/roster.html" class="sidebar-link"><i data-lucide="users" size="18"></i> Roster &amp; Correction</a>
+        <a href="/professor/reports.html" class="sidebar-link"><i data-lucide="file-bar-chart" size="18"></i> Reports</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="small" style="font-weight:600;" id="nav-user-name">Professor</div>
+        <button type="button" data-logout-btn class="btn btn-secondary btn-sm">
+          <i data-lucide="log-out" size="16"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu">
+            <i data-lucide="menu" size="20"></i>
+          </button>
+          <div>
+            <h1 id="live-subject-title" style="margin:0; font-size:1.25rem;">Live QR Session</h1>
+            <p id="live-session-meta" class="muted small" style="margin:0;">Loading session...</p>
+          </div>
+        </div>
+        <span id="session-status-badge" class="badge badge-success">ACTIVE</span>
+      </header>
+
+      <main class="page-content">
+        <div id="page-alert" class="alert hidden" role="alert"></div>
+
+        <section class="live-qr-layout">
+          <div class="card qr-display-card">
+            <div id="qr-active-area" style="width:100%; display:flex; flex-direction:column; align-items:center; gap:14px;">
+              <div class="qr-frame">
+                <img id="live-qr-image" alt="Dynamic Classroom Attendance QR Code">
+              </div>
+
+              <div class="qr-timer-box">
+                <div class="qr-timer-row">
+                  <span id="qr-countdown-text">Refreshing in 20s</span>
+                  <span class="small muted">Dynamic Token</span>
+                </div>
+                <div class="progress-track">
+                  <div id="qr-countdown-bar" class="progress-fill" style="width:100%;"></div>
+                </div>
+                <p id="qr-refresh-status" class="small muted" style="margin:8px 0 0;"></p>
+              </div>
+
+              <div style="width:100%; text-align:left; background:var(--bg-page); border:1px solid var(--border-color); border-radius:8px; padding:10px 12px;">
+                <span class="small muted" style="display:block;">Current Token (for non-camera testing):</span>
+                <code id="qr-token-preview" style="font-size:0.78rem; word-break:break-all;">--</code>
+              </div>
+            </div>
+
+            <div id="qr-closed-area" class="qr-closed-banner hidden">
+              <h3>Session Closed</h3>
+              <p class="muted small">QR generation has stopped and all previous tokens are now invalid.</p>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; width:100%; justify-content:center;">
+              <button type="button" id="manual-refresh-btn" class="btn btn-secondary btn-sm">
+                <i data-lucide="refresh-cw" size="16"></i> Refresh QR Now
+              </button>
+              <button type="button" id="end-session-btn" class="btn btn-danger btn-sm">
+                <i data-lucide="power" size="16"></i> End Session
+              </button>
+              <a id="open-roster-btn" href="#" class="btn btn-primary btn-sm hidden">
+                Open Roster &amp; Corrections
+              </a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Live Attendance Roster</h2>
+              <span id="live-count-badge" class="badge badge-success">0 / 0 Present</span>
+            </div>
+            <p class="small muted" style="margin-bottom:12px;">
+              Updates automatically as students scan the classroom QR code.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Roll No</th>
+                    <th>Student</th>
+                    <th>Status</th>
+                    <th>Time</th>
+                  </tr>
+                </thead>
+                <tbody id="live-roster-body">
+                  <tr><td colspan="4" class="empty-state">Waiting for attendance scans...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- End Session Confirmation Modal -->
+  <div id="end-session-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>End Attendance Session?</h2>
+      </div>
+      <p class="muted">
+        Closing this session stops QR generation, invalidates outstanding tokens, and rejects any further student QR submissions.
+      </p>
+      <div class="modal-actions">
+        <button type="button" id="cancel-end-btn" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="confirm-end-btn" class="btn btn-danger">Yes, End Session</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/vendor/lucide/lucide.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/utilities.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/qr-session.js"></script>
+  <script>
+    window.AttendXLiveSession.initLiveSessionPage();
+  </script>
+</body>
+</html>

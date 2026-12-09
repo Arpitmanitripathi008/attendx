@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — AttendX</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/auth.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body class="auth-page">
+  <div class="auth-container">
+    <section class="auth-info-panel">
+      <div>
+        <a href="/login.html" class="brand-lockup" style="margin-bottom:26px;">
+          <span class="brand-mark">AX</span>
+          <span class="brand-text">
+            <span>AttendX</span>
+            <span class="brand-sub">AITD Kanpur • CSE Mini Project</span>
+          </span>
+        </a>
+        <h1>Dynamic QR Attendance Management</h1>
+        <p>
+          Professor-controlled rotating QR sessions, server-side attendance validation,
+          75% eligibility tracking, and auditable manual corrections.
+        </p>
+      </div>
+
+      <ul class="auth-highlights">
+        <li><i data-lucide="qr-code"></i> QR tokens refresh automatically every 20 seconds</li>
+        <li><i data-lucide="shield-check"></i> Role-based access &amp; duplicate prevention</li>
+        <li><i data-lucide="calculator"></i> Built-in 75% attendance requirement calculator</li>
+        <li><i data-lucide="file-check-2"></i> Immutable manual correction &amp; dispute audit log</li>
+      </ul>
+    </section>
+
+    <section class="auth-card">
+      <h2 style="margin-bottom:4px;">Sign in to AttendX</h2>
+      <p class="muted" style="margin-bottom:18px;">Use your registered institutional email and password.</p>
+
+      <div id="login-alert" class="alert hidden" role="alert"></div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="e.g. arpit.student@attendx.edu" required autocomplete="username">
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter your password" required autocomplete="current-password">
+        </div>
+
+        <button type="submit" id="login-submit-btn" class="btn btn-primary" style="width:100%;">
+          Sign In
+        </button>
+      </form>
+
+      <div class="demo-accounts">
+        <div class="demo-accounts-title">Quick Demo Credentials (Click to Fill)</div>
+        <div class="demo-grid">
+          <button type="button" class="demo-btn" data-demo-email="arpit.student@attendx.edu" data-demo-password="Student@123">
+            <strong>Student</strong>
+            <span>arpit.student@attendx.edu</span>
+          </button>
+          <button type="button" class="demo-btn" data-demo-email="srinath.prof@attendx.edu" data-demo-password="Prof@123">
+            <strong>Professor</strong>
+            <span>srinath.prof@attendx.edu</span>
+          </button>
+          <button type="button" class="demo-btn" data-demo-email="admin@attendx.edu" data-demo-password="Admin@123">
+            <strong>Administrator</strong>
+            <span>admin@attendx.edu</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/vendor/lucide/lucide.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/utilities.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    window.AttendXUtils.refreshIcons();
+    window.AttendXAuth.initLoginPage();
+  </script>
+</body>
+</html>
